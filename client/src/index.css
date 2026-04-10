@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #e5e5e5;
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+/* ========== AMBIENT BACKGROUND ========== */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.07;
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+.ambient-orb:nth-child(1) {
+  width: 500px;
+  height: 500px;
+  background: #6366f1;
+  top: -100px;
+  right: -100px;
+  animation-delay: 0s;
+}
+
+.ambient-orb:nth-child(2) {
+  width: 400px;
+  height: 400px;
+  background: #ec4899;
+  bottom: -80px;
+  left: -80px;
+  animation-delay: -7s;
+}
+
+.ambient-orb:nth-child(3) {
+  width: 300px;
+  height: 300px;
+  background: #8b5cf6;
+  top: 50%;
+  left: 50%;
+  animation-delay: -14s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.05); }
+  50% { transform: translate(-20px, 20px) scale(0.95); }
+  75% { transform: translate(15px, 30px) scale(1.02); }
+}
+
+/* ========== LOADING STATE ========== */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 64px;
+  padding: 0 8px;
+}
+
+.eq-bar {
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to top, #6366f1, #a78bfa);
+  animation: eqBounce 1.2s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+.eq-bar:nth-child(2) { height: 35px; animation-delay: 0.1s; }
+.eq-bar:nth-child(3) { height: 50px; animation-delay: 0.2s; }
+.eq-bar:nth-child(4) { height: 28px; animation-delay: 0.3s; }
+.eq-bar:nth-child(5) { height: 42px; animation-delay: 0.15s; }
+.eq-bar:nth-child(6) { height: 55px; animation-delay: 0.25s; }
+.eq-bar:nth-child(7) { height: 30px; animation-delay: 0.05s; }
+.eq-bar:nth-child(8) { height: 45px; animation-delay: 0.35s; }
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.loading-text {
+  margin-top: 28px;
+  font-size: 14px;
+  color: #666;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: textPulse 2s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.loading-vinyl {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid #1a1a1a;
+  position: relative;
+  animation: vinylSpin 3s linear infinite;
+  margin-bottom: 24px;
+}
+
+.loading-vinyl::before {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  border: 2px solid #222;
+}
+
+.loading-vinyl::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a78bfa);
+  transform: translate(-50%, -50%);
+}
+
+.vinyl-groove {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid #1a1a1a;
+}
+
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========== FADE & SLIDE ANIMATIONS ========== */
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== TRACK ITEMS ========== */
+.track-enter {
+  animation: trackSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes trackSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========== RESULT CELEBRATION ========== */
+.result-reveal {
+  animation: resultReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes resultReveal {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.celebration-burst {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.burst-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: burstOut 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes burstOut {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: var(--burst-end) scale(0);
+  }
+}
+
+/* ========== FEATURE BARS ========== */
+.feature-bar-fill {
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========== BUTTON ========== */
+.btn-curate {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-curate:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2);
+}
+
+.btn-curate:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* ========== PARAMS PANEL ========== */
+.params-container {
+  overflow: hidden;
+  animation: expandIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes expandIn {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 500px; }
+}
+
+/* ========== LANGUAGE PILLS ========== */
+.lang-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lang-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #1e1e1e;
+  background: transparent;
+  color: #666;
+  font-size: 13px;
+  font-family: 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.lang-pill:hover {
+  border-color: #444;
+  color: #ccc;
+  background: #141414;
+}
+
+.lang-pill.active {
+  border-color: #6366f1;
+  color: #e5e5e5;
+  background: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.08);
+}
+
+/* ========== TEXTAREA ========== */
+.textarea-wrapper {
+  position: relative;
+}
+
+.textarea-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #6366f1, transparent);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.textarea-wrapper:focus-within::after {
+  left: 0;
+  width: 100%;
+}
+
+/* ========== PLAYLIST TITLE ========== */
+.playlist-title {
+  background: linear-gradient(135deg, #c4b5fd 0%, #818cf8 30%, #e879f9 60%, #c4b5fd 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerTitle 4s ease-in-out infinite;
+}
+
+@keyframes shimmerTitle {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+/* ========== TRACK CARD HOVER ========== */
+.track-card {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.track-card:hover {
+  background-color: rgba(99, 102, 241, 0.04) !important;
+  transform: translateX(4px);
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* ========== MUSIC NOTE FLOAT ========== */
+.music-note {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.06;
+  animation: noteFloat 15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes noteFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.06; }
+  25% { transform: translateY(-30px) rotate(10deg); opacity: 0.1; }
+  50% { transform: translateY(-10px) rotate(-5deg); opacity: 0.04; }
+  75% { transform: translateY(-25px) rotate(8deg); opacity: 0.08; }
+}
